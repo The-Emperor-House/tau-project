@@ -4,7 +4,7 @@ services:
   db:
     image: mysql:8.0
     container_name: tau-project_mysql
-    restart: unless-stopped
+    restart: "no"
     environment:
       MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
       MYSQL_DATABASE: taurus
@@ -24,7 +24,7 @@ services:
   phpmyadmin:
     image: phpmyadmin:latest
     container_name: tau-project_phpmyadmin
-    restart: unless-stopped
+    restart: "no"
     depends_on:
       db:
         condition: service_healthy
